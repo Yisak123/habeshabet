@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabeshaBet — ሀበሻ ቤት</title>
+  <style>
+    :root {
+      --bg: #0b192c;
+      --panel: #122640;
+      --panel-2: #183254;
+      --accent: #4aa3ff;
+      --green: #38b000;
+      --text: #eef4fb;
+      --muted: #9bb3cf;
+      --border: #264368;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #081220;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .badge { background: var(--green); color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 4px; }
+    .auth-wallet { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    input, button, select {
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    input { background: var(--panel); color: var(--text); width: 120px; }
+    button { cursor: pointer; font-weight: 700; color: #fff; background: var(--panel-2); }
+    .btn-blue { background: #1e6fd9; }
+    .btn-green { background: var(--green); }
+    .btn-gold { background: #d49b00; color: #111; }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    nav button.active { background: var(--accent); color: #071322; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 14px;
+      padding: 14px 16px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .engine-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .hero {
+      background: linear-gradient(120deg, #13345e, #0d223d);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; }
+    .hero p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    .hero-card {
+      width: 240px;
+      height: 110px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1b5ea8, #0d2544);
+      border: 1px solid #3c78bd;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px;
+      font-weight: 800;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-row input { width: 220px; margin-left: auto; }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .game-card {
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(145deg, #1d3f6e, #122540);
+    }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; }
+    .tag { background: var(--green); color: #fff; padding: 2px 6px; border-radius: 3px; }
+    .tag.demo { background: #e09f00; color: #111; }
+    .game-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
+    .game-title { font-weight: 700; font-size: 13px; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .match-row:last-child { border-bottom: none; }
+    .odd-btn { min-width: 66px; background: var(--panel-2); }
+    .odd-btn.selected { background: var(--accent); color: #071322; }
+
+    .slip-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      padding: 6px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .status { font-size: 12px; color: #7ee081; margin-top: 8px; min-height: 18px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .crash-box {
+      background: #081322;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .multiplier { font-size: 38px; font-weight: 900; color: #67e8f9; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>HABESHABET</span>
+      <span class="badge">ሀበሻ ቤት</span>
+    </div>
+    <div class="auth-wallet">
+      <input id="usernameInput" placeholder="Username" value="demo" />
+      <input id="passwordInput" type="password" placeholder="Password" />
+      <button class="btn-blue" onclick="loginUser()">LOG IN</button>
+      <button onclick="registerUser()">REGISTER</button>
+      <span id="walletDisplay" class="badge">demo · 1000.00 ETB</span>
+      <button class="btn-green" onclick="depositAmount(500)">+500 ETB</button>
+      <button class="btn-gold" onclick="withdrawDemo()">WITHDRAW</button>
+    </div>
+  </header>
+
+  <nav id="topNav">
+    <button class="active" data-tab="ALL" onclick="setTab('ALL')">ALL</button>
+    <button data-tab="Sports" onclick="setTab('Sports')">SPORTS</button>
+    <button data-tab="Live" onclick="setTab('Live')">LIVE</button>
+    <button data-tab="1xGames" onclick="setTab('1xGames')">1XGAMES</button>
+  </nav>
+
+  <div class="layout">
+    <main>
+      <div class="engine-bar">
+        <div><strong>Auto-Odds Engine</strong> <span id="oddsVersion" class="muted">v1</span></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-blue" onclick="boostOdds()">Boost Odds (+)</button>
+          <button class="btn-gold" id="pauseBtn" onclick="toggleAuto()">Pause Auto</button>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div>
+          <h1>HABESHABET (ሀበሻ ቤት)</h1>
+          <p>1xBet style lobby, 1xGames grid, auto-updating odds & server wallet (2% withdraw fee).</p>
+          <button class="btn-green" onclick="openCrash()">PLAY CRASH</button>
+        </div>
+        <div class="hero-card">
+          <span style="font-size:12px;color:#bde0fe;">ሀበሻ ቤት</span>
+          <span style="font-size:18px;">HABESHABET</span>
+        </div>
+      </section>
+
+      <div id="crashPanel" class="crash-box" style="display:none;">
+        <div class="muted">CRASH SIMULATOR</div>
+        <div id="crashMult" class="multiplier">1.00x</div>
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:10px;">
+          <input id="crashStake" type="number" value="50" min="1" />
+          <button class="btn-green" onclick="startCrash()">Start Round</button>
+          <button class="btn-gold" onclick="cashOutCrash()">Cash Out</button>
+          <button onclick="closeCrash()">Close</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button onclick="setTab('ALL')">All</button>
+        <button onclick="setTab('1xGames')">1xGames</button>
+        <button onclick="setTab('Sports')">Sports</button>
+        <button onclick="setTab('Live')">Live</button>
+        <input id="searchInput" placeholder="Search match or game..." oninput="renderAll()" />
+      </div>
+
+      <div id="gamesGrid" class="games-grid"></div>
+
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>Sports & Live Odds</strong>
+          <span class="muted" id="autoLabel">Auto 3s</span>
+        </div>
+        <div id="matchesList"></div>
+      </section>
+
+      <section class="panel">
+        <strong>Bets & Transactions</strong>
+        <div id="historyList" class="muted" style="margin-top:8px;">Loading...</div>
+      </section>
+    </main>
+
+    <aside>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>BET SLIP</strong>
+          <button onclick="clearSlip()">Clear</button>
+        </div>
+        <div id="slipItems" class="muted">Select odds to start.</div>
+        <div style="margin-top:10px;">
+          <label class="muted">Stake (ETB)</label><br />
+          <input id="stakeInput" type="number" value="50" min="1" style="width:100%;margin-top:4px;" oninput="renderSlip()" />
+        </div>
+        <div style="margin-top:10px;font-size:13px;">
+          <div>Total Odds: <strong id="totalOdds">0.00</strong></div>
+          <div>Potential Win: <strong id="potentialWin">0.00 ETB</strong></div>
+        </div>
+        <button class="btn-green" style="width:100%;margin-top:10px;" onclick="placeBet()">PLACE BET</button>
+        <div id="statusMsg" class="status"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    let currentUser = "demo";
+    let balance = 1000;
+    let activeTab = "ALL";
+    let catalog = { Sports: [], Live: [], "1xGames": [] };
+    let slip = [];
+    let autoPaused = false;
+    let crashTimer = null;
+    let crashMult = 1.0;
+    let crashActive = false;
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("statusMsg");
+      el.style.color = isError ? "#ff7b7b" : "#7ee081";
+      el.textContent = msg;
+    }
+
+    function currentUsername() {
+      return (document.getElementById("usernameInput").value || "demo").trim().toLowerCase() || "demo";
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll("#topNav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      renderAll();
+    }
+
+    async function loadCatalog() {
+      const res = await fetch("/api/catalog");
+      const data = await res.json();
+      catalog = data.categories || catalog;
+      document.getElementById("oddsVersion").textContent = "v" + (data.version || 1);
+      renderAll();
+    }
+
+    async function loadWalletAndHistory() {
+      currentUser = currentUsername();
+      const [wRes, bRes, tRes] = await Promise.all([
+        fetch("/api/wallet/" + encodeURIComponent(currentUser)),
+        fetch("/api/bets/" + encodeURIComponent(currentUser)),
+        fetch("/api/transactions/" + encodeURIComponent(currentUser))
+      ]);
+      const wallet = await wRes.json();
+      const bets = await bRes.json();
+      const txs = await tRes.json();
+      balance = Number(wallet.balance || 0);
+      document.getElementById("walletDisplay").textContent = `${currentUser} · ${balance.toFixed(2)} ETB`;
+
+      const betHtml = (bets || []).slice(0, 5).map(b =>
+        `<div><strong>${b.id}</strong> — Stake ${b.stake} @ ${b.totalOdds} → Win ${b.potentialWin} ETB (${b.status})</div>`
+      ).join("");
+      const txHtml = (txs || []).slice(0, 6).map(t =>
+        `<div>${t.id} · ${t.type.toUpperCase()} · ${Number(t.amount).toFixed(2)} ETB (${t.note})</div>`
+      ).join("");
+      document.getElementById("historyList").innerHTML =
+        (betHtml || "<div>No bets yet.</div>") + "<hr style='border-color:#264368;margin:8px 0;'>" + (txHtml || "");
+    }
+
+    function renderAll() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const games = (catalog["1xGames"] || []).filter(g => !q || g.name.toLowerCase().includes(q));
+      const showGames = activeTab === "ALL" || activeTab === "1xGames";
+      const grid = document.getElementById("gamesGrid");
+      grid.style.display = showGames ? "grid" : "none";
+      grid.innerHTML = games.map(g => `
+        <div class="game-card">
+          <div class="game-top">
+            <span>${g.coeff || ""}</span>
+            <span class="tag ${g.tag === "DEMO" ? "demo" : ""}">${g.tag || "BEST"}</span>
+          </div>
+          <div class="game-bottom">
+            <div class="game-title">${g.name}</div>
+            <button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openCrash()">PLAY</button>
+          </div>
+        </div>
+      `).join("");
+
+      const groups = [];
+      if (activeTab === "ALL" || activeTab === "Sports") groups.push(...(catalog.Sports || []));
+      if (activeTab === "ALL" || activeTab === "Live") groups.push(...(catalog.Live || []));
+      const matches = groups.filter(m => !q || m.name.toLowerCase().includes(q));
+      document.getElementById("matchesList").innerHTML = matches.map(m => {
+        const btns = Object.entries(m.odds || {}).map(([market, odd]) => {
+          const selected = slip.some(s => s.matchId === m.id && s.market === market);
+          return `<button class="odd-btn ${selected ? "selected" : ""}" onclick="toggleOdd('${m.id}','${m.name.replace(/'/g,"")}','${market}',${odd})">${market} ${Number(odd).toFixed(2)}</button>`;
+        }).join("");
+        return `<div class="match-row"><strong>${m.name}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;">${btns}</div></div>`;
+      }).join("") || "<div class='muted'>No matches in this filter.</div>";
+    }
+
+    function toggleOdd(matchId, matchName, market, odd) {
+      const idx = slip.findIndex(s => s.matchId === matchId && s.market === market);
+      if (idx >= 0) slip.splice(idx, 1);
+      else slip.push({ matchId, matchName, market, odd: Number(odd) });
+      renderAll();
+      renderSlip();
+    }
+
+    function clearSlip() {
+      slip = [];
+      renderAll();
+      renderSlip();
+    }
+
+    function renderSlip() {
+      const box = document.getElementById("slipItems");
+      if (!slip.length) {
+        box.className = "muted";
+        box.textContent = "Select odds to start.";
+        document.getElementById("totalOdds").textContent = "0.00";
+        document.getElementById("potentialWin").textContent = "0.00 ETB";
+        return;
+      }
+      box.className = "";
+      box.innerHTML = slip.map((s, i) =>
+        `<div class="slip-item"><span>${s.matchName} (${s.market}) @ ${s.odd}</span><button onclick="slip.splice(${i},1);renderAll();renderSlip();">x</button></div>`
+      ).join("");
+      const totalOdds = slip.reduce((a, b) => a * b.odd, 1);
+      const stake = Number(document.getElementById("stakeInput").value || 0);
+      document.getElementById("totalOdds").textContent = totalOdds.toFixed(2);
+      document.getElementById("potentialWin").textContent = (stake * totalOdds).toFixed(2) + " ETB";
+    }
+
+    async function placeBet() {
+      const stake = Number(document.getElementById("stakeInput").value || 0);
+      const res = await fetch("/api/bets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: currentUsername(), stake, selections: slip })
+      });
+      const data = await res.json();
+      if (!res.ok) return setStatus(data.error || "Bet failed", true);
+      setStatus(`Bet placed: ${data.bet.id}`);
+      slip = [];
+      renderAll();
+      renderSlip();
+      await loadWalletAndHistory();
+    }
+
+    async function depositAmount(amount) {
+      const res = await fetch("/api/wallet/deposit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: currentUsername(), amount, method: "Quick Demo Deposit" })
+      });
+      const data = await res.json();
+      if (!res.ok) return setStatus(data.error || "Deposit failed", true);
+      setStatus(`Deposited +${amount} ETB`);
+      await loadWalletAndHistory();
+    }
+
+    async function withdrawDemo() {
+      const res = await fetch("/api/wallet/withdraw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: currentUsername(), amount: 100, method: "Demo Cashout", destination: "Wallet" })
+      });
+      const data = await res.json();
+      if (!res.ok) return setStatus(data.error || "Withdraw failed", true);
+      setStatus(`Withdrew 100 ETB (fee ${data.fee} ETB)`);
+      await loadWalletAndHistory();
+    }
+
+    async function registerUser() {
+      const password = document.getElementById("passwordInput").value;
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: currentUsername(), password })
+      });
+      const data = await res.json();
+      if (!res.ok) return setStatus(data.error || "Register failed", true);
+      setStatus(`Registered ${data.username}`);
+      await loadWalletAndHistory();
+    }
+
+    async function loginUser() {
+      const password = document.getElementById("passwordInput").value;
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: currentUsername(), password })
+      });
+      const data = await res.json();
+      if (!res.ok) return setStatus(data.error || "Login failed", true);
+      setStatus(`Logged in as ${data.username}`);
+      await loadWalletAndHistory();
+    }
+
+    async function boostOdds() {
+      await fetch("/api/odds/tick", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ boost: 1.15 })
+      });
+      await loadCatalog();
+    }
+
+    function toggleAuto() {
+      autoPaused = !autoPaused;
+      document.getElementById("pauseBtn").textContent = autoPaused ? "Resume Auto" : "Pause Auto";
+      document.getElementById("autoLabel").textContent = autoPaused ? "Paused" : "Auto 3s";
+    }
+
+    function openCrash() { document.getElementById("crashPanel").style.display = "block"; }
+    function closeCrash() { document.getElementById("crashPanel").style.display = "none"; }
+
+    async function startCrash() {
+      if (crashActive) return;
+      const stake = Number(document.getElementById("crashStake").value || 0);
+      const res = await fetch("/api/bets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: currentUsername(),
+          stake,
+          selections: [{ matchId: "g-crash", matchName: "Crash", market: "RUN", odd: 1.0 }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return setStatus(data.error || "Crash stake failed", true);
+      crashMult = 1.0;
+      crashActive = true;
+      const crashPoint = Number((1.15 + Math.random() * 4.5).toFixed(2));
+      setStatus(`Crash round started (stake ${stake} ETB)`);
+      await loadWalletAndHistory();
+
+      clearInterval(crashTimer);
+      crashTimer = setInterval(() => {
+        crashMult = Number((crashMult + 0.08).toFixed(2));
+        document.getElementById("crashMult").textContent = crashMult.toFixed(2) + "x";
+        if (crashMult >= crashPoint) {
+          clearInterval(crashTimer);
+          crashActive = false;
+          setStatus(`Crashed at ${crashPoint.toFixed(2)}x!`, true);
+        }
+      }, 200);
+    }
+
+    async function cashOutCrash() {
+      if (!crashActive) return;
+      clearInterval(crashTimer);
+      crashActive = false;
+      const stake = Number(document.getElementById("crashStake").value || 0);
+      const payout = Number((stake * crashMult).toFixed(2));
+      await fetch("/api/wallet/deposit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: currentUsername(), amount: payout, method: `Crash Cashout ${crashMult}x` })
+      });
+      setStatus(`Cashed out ${payout.toFixed(2)} ETB at ${crashMult.toFixed(2)}x!`);
+      await loadWalletAndHistory();
+    }
+
+    setInterval(() => {
+      if (!autoPaused) loadCatalog();
+    }, 3000);
+
+    loadCatalog();
+    loadWalletAndHistory();
+  </script>
+</body>
+</html>
